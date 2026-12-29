@@ -7,6 +7,13 @@ import {defineConfig} from 'vite';
 export default defineConfig(() => {
   return {
     base: './',
+    
+      server: {
+    allowedHosts: [
+      'the-project-production-048d6ea1.up.railway.app'
+    ],
+  },
+
     plugins: [
       react(),
       tailwindcss(),
