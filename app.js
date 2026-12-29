@@ -481,15 +481,36 @@
   }
 
   async function loadGames() {
-    try {
-      const res = await fetch('./games.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (!Array.isArray(data)) throw new Error('games.json must be a JSON array');
-      state.baseGames = data;
+    let data = null;
+    let fromPublicPrefix = false;
+    let lastErr = null;
+
+    for (const candidate of ['./games.json', './public/games.json']) {
+      try {
+        const res = await fetch(candidate, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const parsed = await res.json();
+        if (!Array.isArray(parsed)) throw new Error('games.json must be a JSON array');
+        data = parsed;
+        fromPublicPrefix = candidate.startsWith('./public/');
+        break;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+
+    if (data) {
+      state.baseGames = fromPublicPrefix
+        ? data.map(g => ({
+            ...g,
+            iframe: typeof g.iframe === 'string'
+              ? g.iframe.replace(/src=(["'])\.\/games\//gi, 'src=$1./public/games/')
+              : g.iframe,
+          }))
+        : data;
       els.errorBanner.classList.add('hidden');
-    } catch (err) {
-      els.errorBanner.textContent = `Could not load games.json (${err.message}).`;
+    } else {
+      els.errorBanner.textContent = `Could not load games.json (${lastErr ? lastErr.message : 'unknown error'}).`;
       els.errorBanner.classList.remove('hidden');
     }
     renderFilters();
