@@ -132,7 +132,7 @@
     let src = '';
     let title = fallbackTitle || 'Embedded Game';
     let allow = 'fullscreen; gamepad';
-    let referrerpolicy = 'no-referrer';
+    let referrerpolicy = '';
     let sandbox = '';
 
     if (/^<iframe\b/i.test(raw)) {
@@ -154,13 +154,11 @@
     frame.src = src;
     frame.title = title;
     frame.allow = allow;
-    frame.referrerPolicy = referrerpolicy;
+    if (referrerpolicy) frame.referrerPolicy = referrerpolicy;
     frame.setAttribute('allowfullscreen', '');
     frame.loading = 'eager';
     if (sandbox) {
       frame.setAttribute('sandbox', sandbox);
-    } else {
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock allow-forms');
     }
     return frame;
   }
@@ -214,14 +212,30 @@
       return box;
     }
 
-    // Minimal typographic fallback for custom games without thumbnail
+    // Clean typographic fallback matching the Zawad Games title palette
+    const gid = `zg_${Math.random().toString(36).slice(2, 8)}`;
     box.innerHTML = `
-      <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect width="400" height="300" fill="#202630"/>
-        <rect x="28" y="28" width="344" height="244" rx="8" fill="none" stroke="#36404f" stroke-width="1.5"/>
-        <circle cx="200" cy="132" r="28" fill="#d9482a" opacity="0.92"/>
-        <polygon points="193,120 214,132 193,144" fill="#ffffff"/>
-        <text x="200" y="196" text-anchor="middle" fill="#e5e9ef" font-family="Outfit, sans-serif" font-size="22" font-weight="600">${escapeXml((title || 'Game').slice(0, 20))}</text>
+      <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gid}_bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#191517"/>
+            <stop offset="100%" stop-color="#100e10"/>
+          </linearGradient>
+          <radialGradient id="${gid}_glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#e55b3c" stop-opacity="0.24"/>
+            <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#100e10" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="${gid}_accent" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d9482a"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="250" fill="url(#${gid}_bg)"/>
+        <rect width="400" height="250" fill="url(#${gid}_glow)"/>
+        <circle cx="200" cy="106" r="28" fill="url(#${gid}_accent)"/>
+        <polygon points="193,94 214,106 193,118" fill="#ffffff"/>
+        <text x="200" y="168" text-anchor="middle" fill="#f5f1ec" font-family="Outfit, sans-serif" font-size="21" font-weight="600" letter-spacing="-0.3">${escapeXml((title || 'Game').slice(0, 22))}</text>
       </svg>`;
     return box;
   }
@@ -370,7 +384,12 @@
     if (list.length === 0) {
       els.gamesGrid.classList.add('hidden');
       els.emptyState.classList.remove('hidden');
-      if (state.view === 'favorites' && state.favorites.size === 0) {
+      const hasAnyGames = allGames().length > 0;
+      els.clearFilterBtn.classList.toggle('hidden', !hasAnyGames || (state.view !== 'games' && !state.search && state.category === 'All'));
+      if (!hasAnyGames && state.view === 'games') {
+        els.emptyTitle.textContent = 'No games in catalog yet';
+        els.emptyText.textContent = 'Click Add Game to paste an iframe snippet, or add entries directly to games.json.';
+      } else if (state.view === 'favorites' && state.favorites.size === 0) {
         els.emptyTitle.textContent = 'No favorites yet';
         els.emptyText.textContent = 'Open any game and click Save to pin it here.';
       } else if (state.view === 'recent' && state.recent.length === 0) {

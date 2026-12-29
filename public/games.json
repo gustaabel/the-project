@@ -1,84 +1,62 @@
 [
   {
-    "id": "snake",
-    "title": "Snake",
+    "id": "gilla",
+    "title": "Gilla",
     "category": "Arcade",
-    "controls": "Arrow keys or WASD",
-    "description": "Guide the segmented snake across the grid to collect apples while avoiding walls and your own tail.",
-    "thumbnail": "./src/assets/images/cover_snake_game_1798555094398.jpg",
-    "aspect": "16 / 10",
-    "iframe": "<iframe src=\"./games/snake.html\" title=\"Snake\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "2048",
-    "title": "2048",
-    "category": "Puzzle",
-    "controls": "Arrow keys, WASD, or swipe",
-    "description": "Slide matching ceramic tiles together on the 4×4 board to double their value and reach the 2048 tile.",
-    "thumbnail": "./src/assets/images/cover_puzzle_2048_1798555094307.jpg",
-    "aspect": "16 / 10",
-    "iframe": "<iframe src=\"./games/2048.html\" title=\"2048\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "breakout",
-    "title": "Breakout",
-    "category": "Arcade",
-    "controls": "Mouse, touch, or Left/Right arrows",
-    "description": "Keep the brass ball in play with your paddle and break through advancing rows of colored bricks.",
-    "thumbnail": "./src/assets/images/cover_breakout_game_1798555094481.jpg",
-    "aspect": "4 / 3",
-    "iframe": "<iframe src=\"./games/breakout.html\" title=\"Breakout\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "tetromino",
-    "title": "Tetromino",
-    "category": "Classic",
-    "controls": "Arrows to move/rotate, Space to drop",
-    "description": "Rotate and stack falling geometric blocks to clear completed horizontal lines before the well fills up.",
-    "thumbnail": "./src/assets/images/cover_tetris_blocks_1798555095482.jpg",
-    "aspect": "4 / 3",
-    "iframe": "<iframe src=\"./games/tetris.html\" title=\"Tetromino\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "pong",
-    "title": "Pong",
-    "category": "Classic",
-    "controls": "Mouse, W/S, or Up/Down arrows",
-    "description": "Classic head-to-head paddle rally across a midnight slate court. First player to reach seven points wins.",
-    "thumbnail": "./src/assets/images/cover_pong_rally_1798555095942.jpg",
-    "aspect": "3 / 2",
-    "iframe": "<iframe src=\"./games/pong.html\" title=\"Pong\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "minesweeper",
-    "title": "Minesweeper",
-    "category": "Puzzle",
-    "controls": "Left click reveal, Right click flag",
-    "description": "Use neighbor counts to deduce hidden mine positions on a 9×9 tactile board and clear every safe tile.",
-    "thumbnail": "./src/assets/images/cover_minesweeper_grid_1798555096327.jpg",
-    "aspect": "4 / 3",
-    "iframe": "<iframe src=\"./games/minesweeper.html\" title=\"Minesweeper\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
-  },
-  {
-    "id": "memory-match",
-    "title": "Memory Match",
-    "category": "Puzzle",
-    "controls": "Mouse click or tap",
-    "description": "Flip cards two at a time and pair all eight matching geometric symbols in as few moves as possible.",
+    "controls": "Keyboard / Mouse / Gamepad",
+    "description": "Gilla web game embedded from games.json.",
     "thumbnail": "",
-    "fallbackArt": "memory",
-    "aspect": "4 / 3",
-    "iframe": "<iframe src=\"./games/memory.html\" title=\"Memory Match\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+    "aspect": "16 / 10",
+    "iframe": "<iframe src=\"https://eschoolr.com/d9e5982e3893060c7a885e713e29cd8e5ff42967d299f2b4/#wisp=wss%3A%2F%2Feschoolr.com%2Fd9e1853824d05ff42967d299f2b4%2F&amp;chat=wss%3A%2F%2Feschoolr.com%2Fd9f79c227b8c1b1d73cb506c376adbc404ccbe30dd4a10a4e2e6455ff42967d299f2b4%2F\" allow=\"fullscreen *; gamepad *; autoplay *; accelerometer *; gyroscope *; cross-origin-isolated *; microphone\" allowfullscreen=\"\"></iframe>"
   },
   {
-    "id": "sky-hop",
-    "title": "Sky Hop",
+    "id": "beamng",
+    "title": "BeamNG",
     "category": "Action",
-    "controls": "Click, tap, or Space bar",
-    "description": "Time each hop to thread neatly through moving stone pillars and chase a new personal distance record.",
+    "controls": "Keyboard / Mouse",
+    "description": "BeamNG web UI embedded from games.json.",
     "thumbnail": "",
-    "fallbackArt": "skyhop",
-    "aspect": "4 / 3",
-    "iframe": "<iframe src=\"./games/flappy.html\" title=\"Sky Hop\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+    "aspect": "16 / 10",
+    "iframe": "<iframe sandbox=\"allow-scripts\" src=\"https://eschoolr.com/d9f1893379880a1a6fc84b6c216acec407d1bf25865ff42967d299f2b4/v1798538052/beamng-ui/entrypoints/main/index.html\" style=\"position: fixed; inset: 0px; width: 100%; height: 100%; border: 0px; background: none; z-index: 5; color-scheme: dark; pointer-events: auto;\"></iframe>"
+  },
+  {
+    "id": "gta-v",
+    "title": "GTA V",
+    "category": "Action",
+    "controls": "Keyboard / Mouse / Gamepad",
+    "description": "GTA V web port embedded from games.json.",
+    "thumbnail": "",
+    "aspect": "16 / 10",
+    "iframe": "<iframe src=\"https://eschoolr.com/d9e5982e3893060c7a885e6c3368da8e5ff42967d299f2b4/\" allow=\"fullscreen *; gamepad *; autoplay *; accelerometer *; gyroscope *; cross-origin-isolated *\" allowfullscreen=\"\"></iframe>"
+  },
+  {
+    "id": "4th-and-goal-2022",
+    "title": "4th And Goal 2022",
+    "category": "Sports",
+    "controls": "Keyboard / Mouse",
+    "description": "Play 4th And Goal 2022 football online directly in the embedded frame.",
+    "thumbnail": "",
+    "aspect": "16 / 10",
+    "iframe": "<iframe id=\"gameFrame\" class=\"game-frame\" sandbox=\"allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-modals\" title=\"Play 4th And Goal 2022 online\" data-src=\"https://the-pizza-editionfree.github.io/lesson302/lesson-32\" allow=\"fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\" src=\"https://the-pizza-editionfree.github.io/lesson302/lesson-32\"></iframe>"
+  },
+  {
+    "id": "subway-surfers-beijing",
+    "title": "Subway Surfers Beijing",
+    "category": "Arcade",
+    "controls": "Arrow keys or swipe",
+    "description": "Dodge trains and dash through the Beijing subway tracks.",
+    "thumbnail": "",
+    "aspect": "16 / 10",
+    "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://abinbins.github.io/a8/subway-surfers-beijing\" width=\"480\" height=\"800\" scrolling=\"none\" frameborder=\"0\" allowfullscreen=\"\"></iframe>"
+  },
+  {
+    "id": "masked-forces",
+    "title": "Masked Forces",
+    "category": "Action",
+    "controls": "WASD / Mouse",
+    "description": "Fast-paced 3D tactical arena shooter playable directly in the browser.",
+    "thumbnail": "",
+    "aspect": "16 / 10",
+    "iframe": "<iframe class=\"game-iframe\" id=\"game-area\" src=\"https://abinbins.github.io/a8/masked-forces\" width=\"480\" height=\"800\" scrolling=\"none\" frameborder=\"0\" allowfullscreen=\"\"></iframe>"
   }
 ]
