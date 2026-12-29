@@ -1,6 +1,6 @@
 {
   "name": "DeskPlay — Unblocked Games",
-  "description": "A fast, clean HTML, CSS, and JavaScript unblocked games hub that loads every game as an iframe from games.json.",
+  "description": "Zawad Games — Dark glass unblocked games hub and Brave web proxy browser.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
