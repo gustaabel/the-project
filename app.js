@@ -4,7 +4,6 @@
   const STORAGE_CUSTOM = 'deskplay_custom_games_v1';
   const STORAGE_FAVS = 'deskplay_favorites_v1';
   const STORAGE_RECENT = 'deskplay_recent_v1';
-  const STORAGE_THEME = 'deskplay_theme_v1';
 
   const state = {
     baseGames: [],
@@ -61,7 +60,6 @@
     copyJsonBtn: document.getElementById('copyJsonBtn'),
     downloadJsonBtn: document.getElementById('downloadJsonBtn'),
     resetCustomBtn: document.getElementById('resetCustomBtn'),
-    themeToggleBtn: document.getElementById('themeToggleBtn'),
     addModal: document.getElementById('addModal'),
     addGameForm: document.getElementById('addGameForm'),
     closeAddModalBtn: document.getElementById('closeAddModalBtn'),
@@ -250,12 +248,6 @@
 
   function slugify(text) {
     return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'custom-game';
-  }
-
-  function applyTheme(dark) {
-    document.documentElement.classList.toggle('dark', dark);
-    els.themeToggleBtn.textContent = dark ? 'Light Mode' : 'Dark Mode';
-    saveJson(STORAGE_THEME, dark ? 'dark' : 'light');
   }
 
   function renderFilters() {
@@ -653,10 +645,6 @@
     showToast('Custom games cleared');
   });
 
-  els.themeToggleBtn.addEventListener('click', () => {
-    applyTheme(!document.documentElement.classList.contains('dark'));
-  });
-
   // Add Game Modal
   function openModal() {
     els.formError.classList.add('hidden');
@@ -742,7 +730,5 @@
   });
 
   // Init
-  const savedTheme = readJson(STORAGE_THEME, 'light');
-  applyTheme(savedTheme === 'dark');
   loadGames();
 })();
