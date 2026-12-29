@@ -12,13 +12,20 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?direct&amp;rev=2" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Hurricane&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css?direct&amp;rev=7" />
   </head>
   <body>
+    <div class="animated-bg" aria-hidden="true">
+      <canvas id="auroraCanvas" class="bg-canvas"></canvas>
+      <canvas id="dotsCanvas" class="bg-dots"></canvas>
+    </div>
+
     <header class="topbar">
       <div class="container topbar-inner">
-        <a href="#games" class="brand" id="brandLink">Zawad Games</a>
+        <a href="#games" class="brand" id="brandLink" aria-label="Zawad Games">
+          <span class="brand-text">Zawad Games</span>
+        </a>
 
         <nav class="nav" aria-label="Primary navigation">
           <button type="button" class="nav-link active" data-view="games">Games</button>
@@ -101,20 +108,41 @@
       <!-- Catalog View (Games / Recent / Favorites) -->
       <section class="catalog-view" id="catalogView" aria-label="Game catalog">
         <div class="container">
-          <div class="hero-strip">
+          <div class="hero-showcase" id="heroShowcase">
             <div class="hero-copy">
               <h1 class="hero-title" id="viewTitle">Instant browser games, zero blocks.</h1>
-              <p class="hero-subtitle" id="viewSubtitle">Every game loads directly inside a sandboxed iframe from <code>games.json</code>. Play locally or paste any embed snippet to expand your list.</p>
+              <p class="hero-subtitle" id="viewSubtitle">Every game loads directly inside a sandboxed iframe from <code>games.json</code>. Launch a title immediately or paste any embed snippet to expand your library.</p>
+              <div class="hero-actions" id="heroActions">
+                <button type="button" class="btn btn-primary" id="heroPlayBtn">Play Featured</button>
+                <button type="button" class="btn btn-outline" id="heroBrowseBtn">Browse Catalog</button>
+              </div>
             </div>
-            <div class="search-wrap">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input type="search" id="searchInput" class="search-input" placeholder="Search games... (/)" autocomplete="off" aria-label="Search games" />
+
+            <div class="spotlight-card hidden" id="heroSpotlight">
+              <div class="spotlight-visual" id="spotlightVisual"></div>
+              <div class="spotlight-content">
+                <span class="spotlight-kicker" id="spotlightMeta">Featured · Arcade</span>
+                <h2 class="spotlight-title" id="spotlightTitle">Featured Game</h2>
+                <p class="spotlight-desc" id="spotlightDesc"></p>
+                <div class="spotlight-foot">
+                  <button type="button" class="btn-outline spotlight-launch" id="spotlightLaunchBtn">
+                    <span>Launch</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="toolbar">
+          <div class="control-dock" id="catalogControls">
             <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter by category"></div>
-            <div class="catalog-count" id="catalogCount">0 games</div>
+            <div class="dock-right">
+              <div class="search-wrap">
+                <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search games (/)" autocomplete="off" aria-label="Search games" />
+              </div>
+              <div class="catalog-count" id="catalogCount">0 games</div>
+            </div>
           </div>
 
           <div class="games-grid" id="gamesGrid"></div>
@@ -181,6 +209,7 @@
             <span>Category</span>
             <select id="inputCategory">
               <option value="Arcade">Arcade</option>
+              <option value="Sports">Sports</option>
               <option value="Puzzle">Puzzle</option>
               <option value="Classic">Classic</option>
               <option value="Action">Action</option>
@@ -220,6 +249,6 @@
 
     <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./app.js?rev=2"></script>
+    <script type="module" src="./app.js?rev=7"></script>
   </body>
 </html>
