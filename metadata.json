@@ -1,0 +1,6 @@
+{
+  "name": "DeskPlay — Unblocked Games",
+  "description": "A fast, clean HTML, CSS, and JavaScript unblocked games hub that loads every game as an iframe from games.json.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "snake",
+    "title": "Snake",
+    "category": "Arcade",
+    "controls": "Arrow keys or WASD",
+    "description": "Guide the segmented snake across the grid to collect apples while avoiding walls and your own tail.",
+    "thumbnail": "/src/assets/images/cover_snake_game_1798555094398.jpg",
+    "aspect": "16 / 10",
+    "iframe": "<iframe src=\"./games/snake.html\" title=\"Snake\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "2048",
+    "title": "2048",
+    "category": "Puzzle",
+    "controls": "Arrow keys, WASD, or swipe",
+    "description": "Slide matching ceramic tiles together on the 4×4 board to double their value and reach the 2048 tile.",
+    "thumbnail": "/src/assets/images/cover_puzzle_2048_1798555094307.jpg",
+    "aspect": "16 / 10",
+    "iframe": "<iframe src=\"./games/2048.html\" title=\"2048\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "breakout",
+    "title": "Breakout",
+    "category": "Arcade",
+    "controls": "Mouse, touch, or Left/Right arrows",
+    "description": "Keep the brass ball in play with your paddle and break through advancing rows of colored bricks.",
+    "thumbnail": "/src/assets/images/cover_breakout_game_1798555094481.jpg",
+    "aspect": "4 / 3",
+    "iframe": "<iframe src=\"./games/breakout.html\" title=\"Breakout\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "tetromino",
+    "title": "Tetromino",
+    "category": "Classic",
+    "controls": "Arrows to move/rotate, Space to drop",
+    "description": "Rotate and stack falling geometric blocks to clear completed horizontal lines before the well fills up.",
+    "thumbnail": "/src/assets/images/cover_tetris_blocks_1798555095482.jpg",
+    "aspect": "4 / 3",
+    "iframe": "<iframe src=\"./games/tetris.html\" title=\"Tetromino\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "pong",
+    "title": "Pong",
+    "category": "Classic",
+    "controls": "Mouse, W/S, or Up/Down arrows",
+    "description": "Classic head-to-head paddle rally across a midnight slate court. First player to reach seven points wins.",
+    "thumbnail": "/src/assets/images/cover_pong_rally_1798555095942.jpg",
+    "aspect": "3 / 2",
+    "iframe": "<iframe src=\"./games/pong.html\" title=\"Pong\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "minesweeper",
+    "title": "Minesweeper",
+    "category": "Puzzle",
+    "controls": "Left click reveal, Right click flag",
+    "description": "Use neighbor counts to deduce hidden mine positions on a 9×9 tactile board and clear every safe tile.",
+    "thumbnail": "/src/assets/images/cover_minesweeper_grid_1798555096327.jpg",
+    "aspect": "4 / 3",
+    "iframe": "<iframe src=\"./games/minesweeper.html\" title=\"Minesweeper\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "memory-match",
+    "title": "Memory Match",
+    "category": "Puzzle",
+    "controls": "Mouse click or tap",
+    "description": "Flip cards two at a time and pair all eight matching geometric symbols in as few moves as possible.",
+    "thumbnail": "",
+    "fallbackArt": "memory",
+    "aspect": "4 / 3",
+    "iframe": "<iframe src=\"./games/memory.html\" title=\"Memory Match\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  },
+  {
+    "id": "sky-hop",
+    "title": "Sky Hop",
+    "category": "Action",
+    "controls": "Click, tap, or Space bar",
+    "description": "Time each hop to thread neatly through moving stone pillars and chase a new personal distance record.",
+    "thumbnail": "",
+    "fallbackArt": "skyhop",
+    "aspect": "4 / 3",
+    "iframe": "<iframe src=\"./games/flappy.html\" title=\"Sky Hop\" allow=\"fullscreen\" referrerpolicy=\"no-referrer\"></iframe>"
+  }
+]
