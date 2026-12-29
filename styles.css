@@ -101,9 +101,11 @@ code {
   position: sticky;
   top: 0;
   z-index: 30;
+  background: var(--surface);
   background: color-mix(in srgb, var(--surface) 84%, transparent);
   backdrop-filter: blur(14px);
-  border-bottom: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+  border-bottom: 1px solid var(--border);
+  border-bottom-color: color-mix(in srgb, var(--border) 85%, transparent);
 }
 
 .topbar-inner {
@@ -397,7 +399,8 @@ html.dark .brand {
   gap: 4px;
   padding: 4px;
   background: var(--surface-subtle);
-  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border: 1px solid var(--border);
+  border-color: color-mix(in srgb, var(--border) 60%, transparent);
   border-radius: var(--radius-sm);
   overflow-x: auto;
   max-width: 100%;
@@ -459,6 +462,7 @@ html.dark .brand {
 
 .game-card:hover {
   transform: translateY(-4px);
+  border-color: var(--accent);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
   box-shadow: var(--shadow-hover);
 }
